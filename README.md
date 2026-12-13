@@ -1,18 +1,42 @@
 # AURA ONE
 
-**Light, reimagined.** A cinematic single-product concept store, implemented with Next.js, React Three Fiber, GSAP, Lenis and Django REST Framework.
+**Light, reimagined.** A cinematic, single-product concept store built around a persistent procedural 3D lamp.
 
-The application includes a persistent procedural 3D lamp, seven coordinated camera chapters followed by purchase and closing sections, three finish configurations, lighting and rotation controls, a shared-model purchase inspector, a native modal shopping bag, server-persisted guest/account carts, checkout, order history and password recovery. Razorpay integration uses backend signature verification, provider capture checks and idempotent webhooks.
+<p align="center">
+  <img src="docs/images/aura-one-hero.png" alt="AURA ONE desktop storefront showing the bronze lamp hero scene" width="100%">
+</p>
 
-**This is a proposed product, not a launched business.** The shared development fixture identifies sample prices, finishes and stock. Dimensions and final materials are unverified. Default checkout records a demo order, takes no payment and arranges no shipment. No trademark/domain availability, reviews, certifications or delivery guarantees are asserted.
+## Experience
+
+AURA ONE follows one object through an immersive, story-led storefront:
+
+- A procedural 3D lamp rendered with React Three Fiber
+- Seven coordinated camera chapters from object to atmosphere
+- Three finish configurations with real-time lighting and rotation
+- A shared-model purchase inspector and native shopping bag
+- Server-persisted guest and account carts
+- Checkout, order history and password recovery
+- Razorpay integration with signature verification, capture checks and idempotent webhooks
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js, React, TypeScript |
+| 3D and motion | React Three Fiber, Three.js, GSAP, Lenis |
+| Backend | Django REST Framework |
+| Local database | SQLite |
+| Payments | Razorpay sandbox integration |
+| Browser QA | Playwright |
 
 ## Start locally
 
-Node.js 20.9+ and Python 3.12+ are required. This workspace also has an ignored local Python runtime at `.runtime/python/python.exe` because the host had no Python installation.
+Node.js 20.9+ and Python 3.12+ are required.
+
+### Windows
 
 ```powershell
 npm --prefix frontend ci
-# With a normal Python installation:
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend\requirements.lock.txt
 .\.venv\Scripts\python.exe backend\manage.py migrate
@@ -20,24 +44,34 @@ py -3 -m venv .venv
 npm run dev
 ```
 
-In this prepared workspace the dependencies and migrations are already installed. Run `npm run dev` from the project folder. The launcher chooses `.venv` first, then the project-local runtime, then system Python. Set `PYTHON` to override it. Use [http://127.0.0.1:3000](http://127.0.0.1:3000); the API runs on port 8000. Use this exact frontend origin for the default CSRF configuration.
+### Linux / macOS
 
-Linux/macOS: `python3 -m venv .venv`, `.venv/bin/python -m pip install -r backend/requirements.lock.txt`, then run the management commands with that Python interpreter and `npm run dev`.
+```bash
+npm --prefix frontend ci
+python3 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.lock.txt
+.venv/bin/python backend/manage.py migrate
+.venv/bin/python backend/manage.py seed_development
+npm run dev
+```
 
-SQLite is the explicit local development database. PostgreSQL is required in production. Copy the separate `.env.example` files only if needed; do not overwrite existing credentials. See [setup](docs/SETUP.md) for PostgreSQL, payment sandbox configuration and deployment.
+The frontend runs at [http://127.0.0.1:3000](http://127.0.0.1:3000), and the API runs on port `8000`. Use this exact frontend origin for the default CSRF configuration.
 
-## Checks
+This prepared workspace already includes dependencies and migrations. The launcher chooses `.venv`, then `.runtime/python/python.exe`, then system Python. Set `PYTHON` to override it.
+
+SQLite is the local development database. PostgreSQL is required in production. Copy the separate `.env.example` files only when needed, and do not overwrite existing credentials.
+
+## Validate
 
 ```powershell
 npm run lint
 npm run typecheck
 npm run build
 .\.runtime\python\python.exe backend\manage.py test shop
-# Start the backend before running browser tests. Chrome must be installed.
 npm run test:browser
 ```
 
-Browser tests start a production frontend if port 3000 is unused. Build first. They submit labelled sample data to the development database. Use a separate test database for repeated QA on a populated environment. They never make real payments.
+Start the backend before browser tests. Chrome must be installed. Browser tests build the production frontend when port `3000` is unused and submit labelled sample data to the development database. Use a separate test database for repeated QA in a populated environment. They never make real payments.
 
 ## Documentation
 
@@ -49,9 +83,13 @@ Browser tests start a production frontend if port 3000 is unused. Build first. T
 - [Cinematic refinement audit](docs/CINEMATIC_REFINEMENT_AUDIT.md)
 - [Current refinement validation and limits](docs/CINEMATIC_REFINEMENT_RESULTS.md)
 - [API contract](docs/API_DOCUMENTATION.md)
-- [Validation results and limits](docs/TESTING.md)
+- [Testing results and limits](docs/TESTING.md)
 - [Implementation checklist](docs/IMPLEMENTATION_CHECKLIST.md)
 
-## Before launch
+## Project status
 
-Supply approved product facts, actual prices and inventory, tax-inclusive pricing and business policies, real support information, a deployment domain, PostgreSQL, a mail service, payment credentials and an HTTPS webhook. Set production security settings and run gateway sandbox and PostgreSQL concurrency tests. The procedural lamp is a functioning concept model; replace it with a licensed production GLB for final product fidelity if required.
+> **AURA ONE is a proposed product, not a launched business.**
+
+The development fixture contains sample prices, finishes and inventory. Dimensions and final materials are unverified. Default checkout records a demo order, takes no payment and arranges no shipment.
+
+Before launch, supply approved product facts and inventory, tax-inclusive pricing, business policies and support information. Add a deployment domain, PostgreSQL, mail service, production payment credentials and an HTTPS webhook. Set production security settings, then run gateway sandbox and PostgreSQL concurrency tests. Replace the procedural lamp with a licensed production GLB for final product fidelity when required.
