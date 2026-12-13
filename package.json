@@ -1,0 +1,11 @@
+{
+  "name": "aura-one",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "test:browser": "npm --prefix frontend test"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "aura-one", "name": "AURA ONE", "slug": "aura-one",
+  "description": "A sculptural desk light. A quiet presence. Explore the interplay of a floating shade, a slender stem, and a warm pool of light.",
+  "currency": "INR", "is_development": true,
+  "dimensions": "To be confirmed", "materials": "Prototype metal finishes; final materials to be confirmed",
+  "included": "Concept configuration: lamp and power adapter. Final contents to be confirmed.",
+  "shipping": "Shipping regions, charges and delivery dates will be confirmed before launch.",
+  "returns": "Return and warranty terms will be published before real purchases are enabled.",
+  "variants": [
+    { "id": "brushed-bronze", "name": "Brushed bronze", "color": "#aa8052", "price_minor": 1890000, "available": true, "stock": 20 },
+    { "id": "soft-silver", "name": "Soft silver", "color": "#adada7", "price_minor": 1890000, "available": true, "stock": 20 },
+    { "id": "obsidian", "name": "Obsidian", "color": "#343431", "price_minor": 1990000, "available": true, "stock": 12 }
+  ]
+}
